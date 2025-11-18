@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alpine.js</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="stylesheet" href="font-family.css">
+</head>
+
+<body>
+  <div class=" w-full  flex  justify-center">
+    <div class="flex items-center 
+     justify-center gap-6  mt-9">
+
+      <div class="  rounded-lg  mt-3" x-data="{
+           currentYear: 1403,
+           academicYear: '1402-1403',
+           detectCalendarType() {
+             const testDate = new Date(2023, 0, 1);
+             const testString = testDate.toLocaleDateString('fa-IR');
+             return testString.includes('۱۴۰۲') ? 'persian' : 'gregorian';
+           },
+           convertToPersian(gregorianYear) {
+             const now = new Date();
+             const march21 = new Date(gregorianYear, 2, 21);
+             return now < march21 ? gregorianYear - 622 : gregorianYear - 621;
+           },
+           calculateAcademicYear(persianYear) {
+             // سال تحصیلی از مهر شروع میشه
+             // اگر سال 1402 هست: 1402-1403
+             // اگر سال 1403 هست: 1403-1404
+             return `${persianYear}-${persianYear+1}`;
+           },
+           init() {
+             const now = new Date();
+             const calendarType = this.detectCalendarType();
+             
+             if(calendarType === 'persian') {
+               const persianDate = now.toLocaleDateString('fa-IR');
+               this.currentYear = parseInt(persianDate.split('/')[0]);
+             } else {
+               this.currentYear = this.convertToPersian(now.getFullYear());
+             }
+             
+             this.academicYear = this.calculateAcademicYear(this.currentYear);
+           }
+         }">
+
+         
+         <div class="flex flex-col mr-20 items-center">
+          <span class="flex ml-8">سال تحصیلی</span>
+
+
+          <div class="flex items-center mt-2 mb-4 rounded-lg border border-[#46464692]">
+
+            <div class="w-24 p-1  flex items-center justify-center">
+              <span x-text="currentYear" class="text-lg font-medium"></span>
+            </div>
+
+            <div class="flex flex-col items-center pl-3 ">
+
+
+              <button
+                class="w-3 h-3 pt-0.5 p-1 flex items-center justify-center rotate-90  bg-gray-200 hover:bg-gray-300 "
+                x-on:click="currentYear++; academicYear = calculateAcademicYear(currentYear)">
+                <span class="text-[10px] ">></span>
+              </button>
+
+              <button
+                class="w-3 h-3  p-1 flex items-center justify-center -rotate-90 bg-gray-200 hover:bg-gray-300  "
+                x-on:click="currentYear--; academicYear = calculateAcademicYear(currentYear)">
+                <span class="text-[10px] ">></span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+        <h1 class="text-xl font-bold mr-80 absolute" x-text="'سال تحصیلی: ' + academicYear"></h1>
+
+      </div>
+
+      <div class="flex flex-col">
+        <span class="mb-1">ترم تحصیلی</span>
+        <details class="border border-solid border-[#46464692] p-1 px-8 rounded-lg">
+          <summary>ترم اول</summary>
+          <ul>
+            <li>ترم دوم</li>
+            <hr class="">
+            <li>ترم سوم</li>
+            <hr class="">
+            <li>ترم چهارم</li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="flex flex-col">
+        <span class="mb-1">کلاس</span>
+        <details class="border border-solid border-[#46464692] p-1 px-8 rounded-lg">
+          <summary>لطفا یک گزینه را انتخاب کنید</summary>
+          <ul>
+            <li>ترم دوم</li>
+            <hr class="">
+            <li>ترم سوم</li>
+            <hr class="">
+            <li>ترم چهارم</li>
+          </ul>
+        </details>
+
+      </div>
+
+
+
+      <form action="" class="flex flex-col items-center mt-6">
+        <button type="submit" class="border border-solid p-2 px-16 rounded-full bg-blue-900 opacity-35 text-white">ادامه</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="w-full flex flex-col mt-20 items-center">
+
+    <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.6.2/dist/dotlottie-wc.js" type="module"></script>
+
+  <dotlottie-wc
+  src="https://lottie.host/1d70d6bb-c200-41a7-8179-8f6199f6cfb3/wDt4E1mQF2.lottie"
+  style="width: 300px;height: 300px"
+  speed="1"
+  autoplay
+  loop
+></dotlottie-wc>
+
+<p class="text-2xl mt-6 text-gray-600">لطفا مشخصات ترم و سال و کلاس را انتخاب کنید</p>
+</div>
+</body>
+
+</html>

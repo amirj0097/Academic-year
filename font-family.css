@@ -1,0 +1,7 @@
+@font-face {
+    font-family: 'shab';
+    src: url(font/modam.ttf);
+}
+body{
+    font-family: 'shab';
+}
